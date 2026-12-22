@@ -197,9 +197,10 @@ bool CyberPowerProtocol::read_data(UpsData &data) {
     parse_test_result_report(test_result_report, data);
   }
 
-  // Set frequency to NaN - not available for CyberPower CP1500 model
-  // Try to read frequency from HID reports
-  read_frequency_data(data);
+  // Disabled: the CP1500AVRLCD3 reports no frequency, so this only produced failed requests.
+  // To try it on another UPS, uncomment and first replace the guessed IDs in read_frequency_data():
+  // 0x30-0x32 are HID usage codes, not report IDs.
+  // read_frequency_data(data);
   
   // TIMING FIX: Only read USB string descriptors after successful HID communication
   // This ensures the device is ready and responsive before attempting descriptor access
