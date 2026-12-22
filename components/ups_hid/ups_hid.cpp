@@ -354,17 +354,17 @@ void UpsHidComponent::update_sensors() {
     if (type == binary_sensor_type::ONLINE) {
       if (ups_data_.power.status.empty())
         continue;
-      state = str_startswith(ups_data_.power.status, status::ONLINE);
+      state = ups_data_.power.status.starts_with(status::ONLINE);
     } else if (type == binary_sensor_type::ON_BATTERY) {
       if (ups_data_.power.status.empty())
         continue;
-      state = str_startswith(ups_data_.power.status, status::ON_BATTERY);
+      state = ups_data_.power.status.starts_with(status::ON_BATTERY);
     } else if (type == binary_sensor_type::LOW_BATTERY) {
       state = ups_data_.battery.is_low();
     } else if (type == binary_sensor_type::CHARGING) {
       if (ups_data_.battery.status.empty())
         continue;
-      state = str_startswith(ups_data_.battery.status, battery_status::CHARGING);
+      state = ups_data_.battery.status.starts_with(battery_status::CHARGING);
     } else if (type == binary_sensor_type::OVERLOAD) {
       state = ups_data_.power.overload;
     } else if (type == binary_sensor_type::FAULT) {
